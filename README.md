@@ -75,4 +75,6 @@ moves those times by roughly +/-40 %. Trim R1 if it matters.
 * [Finder 40 series datasheet](https://cdn.findernet.com/app/uploads/S40EN.pdf)
 * [Finder 55 series datasheet](https://cdn.findernet.com/app/uploads/S55EN.pdf)
 
-No license has been chosen yet.
+## License
+
+MIT, see `LICENSE`. It covers the design files, documentation and scripts in this repository.
