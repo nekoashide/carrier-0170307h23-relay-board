@@ -1,0 +1,17 @@
+Qty,References,Value / part,Notes
+3,DR CR2 FR2,Finder 40.52.9.024.0000,"DPDT 8 A, 24 VDC coil 900 ohm. Read from the relay labels."
+2,FR1 PDR,Finder 40.31.9.024.0000,"SPDT, 3.5 mm pin pitch, 24 VDC coil. Read from the relay labels."
+1,CR1,Finder 55.13.9.024.0000,"3PDT 10 A, 24 VDC coil 600 ohm. Read from the relay label."
+1,TB1,2-pole 10 mm PCB terminal block,"2 solder pins per pole, 5 mm apart. Footprint scaled from photo; confirm against the part."
+1,PL1,"3.96 mm header, 6 way (2,4 omitted)",KK 396-style friction-lock header; pins 2 and 4 pulled. Pitch scaled from photo.
+1,PL3,"3.96 mm header, 10 way (3,10 omitted)",KK 396-style header; pins 3 and 10 pulled.
+1,PL2,"3.96 mm header, 10 way (7 omitted)",KK 396-style header; pin 7 pulled.
+1,TB2,10-pole 5.0 mm screw terminal,"Thermostat strip, 5.0 mm pitch."
+8,D4 D5 D6 D7 D8 D1 D3 D2,1N4007,"DO-41, 10 mm lead pitch. Type assumed (original marking not legible)."
+6,R4 R5 R6 R7 R8 R3,56R 1W,"Metal film 1 W, small body (2.5 x 6.5 mm), 10 mm pitch. Value designed."
+4,C3 C4 C5 C6,100uF 63V,"Radial 8 x 11.5 mm, 3.5 mm pitch, 105 C. Value designed."
+2,C7 C1,220uF 63V,"Radial 10 x 16 mm, 5 mm pitch, 105 C. Value designed."
+1,Q1,2N7000,"TO-92, leads formed to 2.5 mm pitch (S-G-D). Original is a metal-can part of unknown type."
+1,C2,1000uF 25V,"Radial 10 x 20 mm, 5 mm pitch, 105 C, low leakage. Value designed."
+1,R2,91k,0.25 W 1 %. Sets pump off-delay. Value designed.
+1,R1,110k,0.25 W 1 %. Sets pump on-delay. Value designed.

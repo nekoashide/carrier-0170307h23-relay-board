@@ -1,0 +1,26 @@
+Half-wave coil drive, simulated. Mean / ripple-minimum coil voltage (V), series-resistor dissipation (W)
+DR CR2 FR1 FR2: 56R + 100uF, 900 ohm coil (Finder DC operating range 17.5-36.0 V)
+   21.6 VAC: 21.3 / 19.8 V   0.16 W   ok
+   24.0 VAC: 23.8 / 22.1 V   0.19 W   ok
+   26.4 VAC: 26.2 / 24.4 V   0.24 W   ok
+   28.0 VAC: 27.8 / 25.9 V   0.27 W   ok
+PDR: 56R + 220uF, 900 ohm coil (Finder DC operating range 17.5-36.0 V)
+   21.6 VAC: 21.4 / 20.7 V   0.16 W   ok
+   24.0 VAC: 23.9 / 23.1 V   0.20 W   ok
+   26.4 VAC: 26.3 / 25.5 V   0.24 W   ok
+   28.0 VAC: 27.9 / 27.0 V   0.27 W   ok
+CR1: 56R + 220uF, 600 ohm coil (Finder DC operating range 19.2-26.4 V)
+   21.6 VAC: 19.5 / 18.6 V   0.27 W   ok
+   24.0 VAC: 21.7 / 20.7 V   0.33 W   ok
+   26.4 VAC: 23.9 / 22.8 V   0.40 W   ok
+   28.0 VAC: 25.4 / 24.2 V   0.45 W   ok
+Pump delay timer, R1 110k, R2 91k, C2 1000uF (ideal capacitor): on-delay s / gate plateau V / off-delay s
+   21.6 VAC, gate threshold 1.5 V:  20.4 /  5.6 / 126.7
+   21.6 VAC, gate threshold 2.3 V:  34.7 /  5.6 /  85.6
+   21.6 VAC, gate threshold 3.0 V:  50.2 /  5.6 /  60.4
+   24.0 VAC, gate threshold 1.5 V:  18.0 /  6.3 / 136.5
+   24.0 VAC, gate threshold 2.3 V:  30.1 /  6.3 /  95.4
+   24.0 VAC, gate threshold 3.0 V:  42.9 /  6.3 /  70.3
+   26.4 VAC, gate threshold 1.5 V:  16.1 /  6.9 / 145.4
+   26.4 VAC, gate threshold 2.3 V:  26.7 /  6.9 / 104.3
+   26.4 VAC, gate threshold 3.0 V:  37.5 /  6.9 /  79.1

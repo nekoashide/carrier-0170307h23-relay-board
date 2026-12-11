@@ -1,0 +1,8 @@
+minimum spacings found:
+   LV-LV (0.7, 'C', 'R', 'B')
+   HV-LV (3.4, 'R', '~DR.24', 'F')
+   HV-HV (1.66, '~PL3.5', '~PL3.6', 'B')
+   L2-HV (5.043, 'L2', 'PUMP', 'B')
+   hole (9.114, '6.5,139.5', 'F')
+   drill-drill (1.7,)
+0 DRC errors
