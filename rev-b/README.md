@@ -6,6 +6,13 @@
 Rev B keeps rev A's outline, mounting holes, harness connectors and behaviour at the terminals, and cuts the cost
 of a first board from about $143 to about $68.
 
+![3D render, front](docs/render_3d_front.png)
+
+![3D render, connector side](docs/render_3d_connector_side.png)
+
+The two images above are computer renders, not photographs. The board surface is the Gerber artwork and every
+part sits at its designed position, but the part bodies are generic models.
+
 ![Top side, rendered from the Gerbers](docs/render_top_from_gerbers.png)
 
 ![Schematic](docs/schematic.png)
