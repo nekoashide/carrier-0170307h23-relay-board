@@ -52,6 +52,25 @@ CASES = [
     ('aux heat (H2)', ['H2', 'G2'], {}, dict(heater=True, fan=['HIGH'])),
     ('defrost (W2 with H2+G2)', ['W2', 'H2', 'G2', 'Y', 'H1'], {}, dict(heater=False, fan=[], Y1=True)),
 ]
+# Connector pins confirmed by tracing the copper on photos of original boards (see FINDINGS.md).
+TRACED = {('PL1', '1'): 'L1', ('PL1', '3'): 'L2', ('PL1', '5'): 'C', ('PL1', '6'): 'R',
+          ('PL2', '1'): 'C', ('PL2', '3'): 'R', ('PL2', '4'): 'Y', ('PL2', '10'): 'C',
+          ('PL3', '1'): 'L2', ('PL3', '2'): 'L2', ('PL3', '4'): 'PUMP', ('PL3', '6'): 'L1',
+          ('PL3', '7'): 'HI', ('PL3', '8'): 'MED', ('PL3', '9'): 'LO',
+          ('TB1', 'L1'): 'L1', ('TB1', 'L2'): 'L2'}
+SPARE = [('PL2', '6'), ('PL2', '9'), ('PL3', '5')]      # no copper on either side of the original
+
+def pinmap_check():
+    bad = []
+    have = {(p['ref'], p['pin'].rstrip('ab')): p['net'] for p in PADS}
+    for k, net in TRACED.items():
+        if have.get(k) != net: bad.append(f'{k[0]}-{k[1]} is {have.get(k)}, original is {net}')
+    for k in SPARE:
+        if have.get(k) is not None: bad.append(f'{k[0]}-{k[1]} is {have.get(k)}, original is unconnected')
+    tb2 = [have[('TB2', str(i))] for i in range(1, 11)]
+    if tb2 != ['G2', 'G1', 'Y1', 'Y', 'R', 'O', 'C', 'W2', 'H1', 'H2']: bad.append(f'TB2 order {tb2}')
+    return bad
+
 if __name__ == '__main__':
     bad = 0; rows = []
     for name, t, kw, exp in CASES:
@@ -61,3 +80,6 @@ if __name__ == '__main__':
         rows.append((name, got, ok))
         print(f"{'ok ' if ok else 'BAD'} {name:34s} fan={','.join(got['fan']) or '-':5s} Y1={int(got['Y1'])} pump={int(got['pump'])} heater={int(got['heater'])} relays={got['relays']}")
     print('logic check:', 'PASS' if not bad else f'{bad} FAILED')
+    pm = pinmap_check()
+    for e in pm: print('BAD pin map:', e)
+    print(f'connector pin map vs traced original ({len(TRACED)} pins, {len(SPARE)} spares, TB2 order):', 'PASS' if not pm else f'{len(pm)} FAILED')

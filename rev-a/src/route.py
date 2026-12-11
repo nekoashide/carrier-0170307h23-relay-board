@@ -135,17 +135,23 @@ def pad_items():
         its.append(dict(t='pad', net=netname(p), layer='*', x=p['x'], y=p['y'], sx=p['sx'], sy=p['sy']))
     return its
 
+def seed_segs(net):
+    return [dict(t='seg', net=net, layer=sd['layer'], a=tuple(sd['pts'][i]), b=tuple(sd['pts'][i + 1]), w=sd['w'])
+            for sd in PRESEED.get(net, []) for i in range(len(sd['pts']) - 1)]
+
 def route_net(net, items, dcost, allow_via, log, via_cost=12.0):
     pads = NETS[net]
+    seeded = {tuple(k) for sd in PRESEED.get(net, []) for k in sd['pads']}
     free, viaok = masks_for(net, items)
-    if net in HV: free[0] = False            # line-voltage copper stays on the solder side
+    if net in HV: free[0] = False            # routed line-voltage copper stays on the solder side (PRESEED links excepted)
     ownpad = np.zeros((NY, NX), bool)
     for p in pads:
         iy, ix = node(p); ownpad[iy, ix] = True; free[:, iy, ix] = True
     viaok &= ~ownpad
-    remaining = list(pads[1:])
+    assert (pads[0]['ref'], pads[0]['pin']) not in seeded
+    remaining = [p for p in pads[1:] if (p['ref'], p['pin']) not in seeded]
     iy, ix = node(pads[0]); tree = {(0, iy, ix), (1, iy, ix)}
-    segs = []; vias = []
+    segs = seed_segs(net); vias = []
     w = width(net)
     while remaining:
         tgt = np.zeros((NY, NX), bool)
@@ -241,6 +247,8 @@ def run(order, outfile='routes.json', verbose=True, hvc=(2.2, 2.2, 1.0, 1.0), lv
         segs = [dict(t='seg', net=net, layer='B', a=tuple(pl[i]), b=tuple(pl[i + 1]), w=width(net))
                 for pl in polys for i in range(len(pl) - 1)]
         routed[net] = dict(segs=segs, vias=[]); items += segs
+    for net in PRESEED:
+        items += seed_segs(net)      # hand-placed links other nets must avoid
     for net in order:
         if net in PREROUTE: continue
         t1 = time.time()
@@ -248,7 +256,7 @@ def run(order, outfile='routes.json', verbose=True, hvc=(2.2, 2.2, 1.0, 1.0), lv
         else: res = route_net(net, items, mk_dcost(*lvc), True, log, via_cost=via_cost)
         if res is None: failed.append(net); continue
         segs, vias = res
-        items += segs + vias; routed[net] = dict(segs=segs, vias=vias)
+        items += segs[len(seed_segs(net)):] + vias; routed[net] = dict(segs=segs, vias=vias)
         L = sum(math.hypot(s['a'][0] - s['b'][0], s['a'][1] - s['b'][1]) for s in segs)
         log(f'{net:6s} {len(segs):3d} segs {len(vias)} vias {L:7.1f} mm  {time.time()-t1:5.1f}s')
     json.dump(routed, open(outfile, 'w'))

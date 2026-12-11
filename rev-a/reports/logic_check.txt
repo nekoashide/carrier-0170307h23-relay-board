@@ -11,3 +11,4 @@ ok  heating, condensate switch open    fan=LOW   Y1=1 pump=0 heater=0 relays=['C
 ok  aux heat (H2)                      fan=HIGH  Y1=0 pump=0 heater=1 relays=['CR1', 'FR2']
 ok  defrost (W2 with H2+G2)            fan=-     Y1=1 pump=0 heater=0 relays=['CR1', 'CR2', 'DR', 'FR2']
 logic check: PASS
+connector pin map vs traced original (17 pins, 3 spares, TB2 order): PASS

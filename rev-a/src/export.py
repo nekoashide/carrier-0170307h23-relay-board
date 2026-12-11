@@ -53,7 +53,7 @@ for ref, y1, y10 in (('PL3', 28.5, 64.14), ('PL2', 83.1, 118.74)):
     stext(84.9, y1, '1', 1.0, 0.13, h='right'); stext(84.9, y10, '10', 1.0, 0.13, h='right')
 stext(70.5, 4.6, 'LINE VOLTAGE 208/230 V', 1.2, 0.16)
 stext(50.5, 64.4, 'FAN COIL RELAY BOARD', 1.6, 0.2, h='left')
-stext(50.5, 67.0, 'FITS AS 0170307H23  REV A  NOT OEM', 1.0, 0.13, h='left')
+stext(50.5, 67.0, 'FITS AS 0170307H23  REV A1  NOT OEM', 1.0, 0.13, h='left')
 stext(50.5, 69.2, '24 VAC CLASS 2 BELOW THIS LINE', 1.0, 0.13, h='left')
 # keep silk off the solder-mask openings
 from shapely.geometry import LineString, Point
@@ -161,6 +161,9 @@ with open(f'{OUT}/bom.csv', 'w', newline='') as f:
 SRC = {}
 for n in ('L1', 'L2', 'FANA', 'FANX', 'FANB', 'HI', 'MED', 'LO', 'PUMP', 'R', 'C', 'O', 'W2', 'H1', 'G1', 'G2', 'H2', 'Y', 'Y1', 'YSW', 'HTR', 'CR1IN'):
     SRC[n] = 'Carrier wiring diagram A07271'
+SRC['L1'] += '; PL1-1 and PL3-6 from copper traced on original boards'
+SRC['L2'] += '; PL1-3 and PL3-1/-2 from copper traced on original boards'
+SRC['C'] += '; PL2-10 from copper traced on original boards'
 with open(f'{OUT}/netlist.csv', 'w', newline='') as f:
     w = csv.writer(f); w.writerow(['Net', 'Class', 'Trace width mm', 'Pins', 'Basis'])
     for n in sorted(NETS):
@@ -168,7 +171,7 @@ with open(f'{OUT}/netlist.csv', 'w', newline='') as f:
                     SRC.get(n, 'designed (coil driver / timer internal node)')])
     for p in PADS:
         if p['net'] is None:
-            w.writerow([netname(p), 'line' if p['hv'] else '24V', '', f"{p['ref']}.{p['pin']}", 'pad present on original, function not resolved / unused contact'])
+            w.writerow([netname(p), 'line' if p['hv'] else '24V', '', f"{p['ref']}.{p['pin']}", ('pad present on original with no copper on either side' if p['ref'].startswith('PL') else 'unused relay contact')])
 with open(f'{OUT}/placement.csv', 'w', newline='') as f:
     w = csv.writer(f); w.writerow(['Ref', 'Pin', 'X mm', 'Y mm', 'Drill mm', 'Pad mm', 'Net'])
     for p in PADS: w.writerow([p['ref'], p['pin'], p['x'], p['y'], p['drill'], f"{p['sx']}x{p['sy']}", netname(p)])

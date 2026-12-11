@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, Polygon, FancyBboxPatch
 
 K = '#1a1a1a'; D = '#0b5cad'; M = '#b3261e'; G = '#6b6b6b'
-fig, ax = plt.subplots(figsize=(17, 10.2), dpi=150)
+fig, ax = plt.subplots(figsize=(17, 11.4), dpi=150)
 LW = 1.1
 def wire(*pts, c=K, ls='-', lw=LW):
     xs = [p[0] for p in pts]; ys = [p[1] for p in pts]; ax.plot(xs, ys, c=c, lw=lw, ls=ls, solid_capstyle='round', zorder=2)
@@ -50,7 +50,7 @@ ax.text(112, -5.2, 'Line voltage  (208/230 V side)', fontsize=12, fontweight='bo
 # rails
 wire((XR, 2), (XR, 22)); wire((XC, 2), (XC, 62))
 ax.text(XC, 0.8, 'C', ha='center', va='bottom', fontsize=9, fontweight='bold')
-ax.text(XC + 1.2, 3.4, 'TB2-C\nPL1-5\nPL2-1', fontsize=6.8, va='top', color=G)
+ax.text(XC + 1.2, 3.4, 'TB2-C\nPL1-5\nPL2-1\nPL2-10', fontsize=6.8, va='top', color=G)
 term(4.5, 2, 'TB2-R'); wire((8.25, 2), (XR, 2)); ax.text(XR + 0.8, 0.9, 'R  (also PL1-6: 24 V from fused transformer)', fontsize=6.8, color=G, va='bottom')
 
 def drive(y, x0, dref, rref, rval, cref, cval, kref):
@@ -106,24 +106,31 @@ wire((X0 + 34, 17), (X0 + 34, 26), (X0 + 39.25, 26), c=M); contact(X0 + 40, 26, 
 ax.text(X0 + 53.5, 26, 'fan LOW', fontsize=8, va='center', color=M, fontweight='bold')
 wire((X0 + 11, 8), (X0 + 11, 35), (X0 + 27.25, 35), c=M); contact(X0 + 28, 35, 'PDR', c=M); wire((X0 + 28.75, 35), (X0 + 50, 35), c=M); pin(X0 + 51, 35, 'PL3-4', c=M)
 ax.text(X0 + 53.5, 35, 'condensate\npump', fontsize=8, va='center', color=M, fontweight='bold')
-term(X0 + 4, 44, 'TB1-L2', c=M); wire((X0 + 7.75, 44), (X0 + 50, 44), c=M); pin(X0 + 51, 44, 'PL3-1, -2', c=M)
-ax.text(X0 + 55.5, 44, 'L2 out\n(pin choice\nassumed)', fontsize=7, va='center', color=G, style='italic')
+# L1 and L2 feed-throughs found by tracing the original board's copper (rev A1 / B1)
+dot(X0 + 11, 35, c=M); wire((X0 + 11, 35), (X0 + 11, 49), (X0 + 50, 49), c=M); pin(X0 + 51, 49, 'PL1-1', c=M)
+ax.text(X0 + 53.5, 49, 'L1 to control\ntransformer', fontsize=7, va='center', color=M)
+dot(X0 + 11, 42, c=M); wire((X0 + 11, 42), (X0 + 50, 42), c=M); pin(X0 + 51, 42, 'PL3-6', c=M)
+ax.text(X0 + 53.5, 42, 'L1 out', fontsize=7, va='center', color=M)
+term(X0 + 4, 57, 'TB1-L2', c=M); wire((X0 + 7.75, 57), (X0 + 50, 57), c=M); pin(X0 + 51, 57, 'PL3-1, -2', c=M)
+ax.text(X0 + 53.5, 57, 'L2 out', fontsize=7, va='center', color=M)
+dot(X0 + 22, 57, c=M); wire((X0 + 22, 57), (X0 + 22, 64), (X0 + 50, 64), c=M); pin(X0 + 51, 64, 'PL1-3', c=M)
+ax.text(X0 + 53.5, 64, 'L2 to control\ntransformer', fontsize=7, va='center', color=M)
 
-tx = X0; ty = 54
+tx = X0; ty = 70
 ax.add_patch(Rectangle((tx, ty), 62, 17.5, fc='#f6f6f6', ec='#bbbbbb', lw=0.8))
 ax.text(tx + 1.5, ty + 2.2, 'Relay chart (Carrier A07271, reproduced by this netlist)', fontsize=8.5, fontweight='bold')
 for i, row in enumerate(['G1 only            FR1               fan LOW', 'G1 + G2          FR1 + FR2     fan MED', 'G2 only            FR2               fan HIGH',
                          'W2 (defrost)     DR opens       fan off, heater relay cut', 'float switch open   CR1 drops   fans and Y1 off (cooling)']):
     ax.text(tx + 1.5, ty + 5.2 + i * 2.6, row, fontsize=8)
-ly = 76
+ly = 90
 ax.add_patch(Rectangle((X0, ly), 62, 10.5, fc='white', ec='#bbbbbb', lw=0.8))
 ax.text(X0 + 1.5, ly + 2.0, 'How to read this sheet', fontsize=8.5, fontweight='bold')
-ax.text(X0 + 1.5, ly + 4.6, 'Black: connectivity and relay functions taken from Carrier\'s wiring diagram and the relay labels.', fontsize=7.4)
-ax.text(X0 + 1.5, ly + 6.8, 'Blue: component values. None were legible in the photos; these are designed, not copied.', fontsize=7.4, color=D)
+ax.text(X0 + 1.5, ly + 4.6, 'Black and red: connectivity from Carrier\'s wiring diagram, the relay labels and copper traced on original boards.', fontsize=7.4)
+ax.text(X0 + 1.5, ly + 6.8, 'Blue: component values. These are designed, not copied (see FINDINGS.md for the original values).', fontsize=7.4, color=D)
 ax.text(X0 + 1.5, ly + 9.0, 'Grey: off-board parts, shown only so the pins make sense.', fontsize=7.4, color=G)
-ax.text(-1, 91.5, 'Fan-coil relay board, functional replacement for Carrier / Delchi 0170307H23.  All relay coils 24 VDC (Finder 40.52 / 40.31 / 55.13).  D1-D8 1N4007.  Rev A.',
+ax.text(-1, 104.0, 'Fan-coil relay board, functional replacement for Carrier / Delchi 0170307H23.  All relay coils 24 VDC (Finder 40.52 / 40.31 / 55.13).  D1-D8 1N4007.  Rev A1.',
         fontsize=8.5, color=K)
-ax.set_xlim(-3, 177); ax.set_ylim(94, -8); ax.axis('off')
+ax.set_xlim(-3, 177); ax.set_ylim(106.5, -8); ax.axis('off')
 fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
 fig.savefig('out/schematic.png'); fig.savefig('out/schematic.pdf')
 print('ok')

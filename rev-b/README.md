@@ -6,6 +6,10 @@
 Rev B keeps rev A's outline, mounting holes, harness connectors and behaviour at the terminals, and cuts the cost
 of a first board from about $143 to about $68.
 
+**Now at rev B1.** The first release left four connector pins unconnected, including the two that feed the
+control transformer, so it would not have worked in a unit. That was found by tracing the copper on photos of
+original boards and is corrected here. [FINDINGS.md](../FINDINGS.md) has the evidence and the method.
+
 ![3D render, front](docs/render_3d_front.png)
 
 ![3D render, connector side](docs/render_3d_connector_side.png)
@@ -44,7 +48,9 @@ simulated coil voltage stays inside that from 21.6 to 27 VAC at the thermostat t
 
 **1 oz copper.** L1 and L2 are 2.0 mm, the switched fan and pump lines 1.6 mm, and the two links that share the
 gap between CR2 and the FR2 coil are 1.0 mm. By the IPC-2221 estimate those carry 4.0 A, 3.4 A and 2.4 A for a
-10 C rise. The fan motor current was not confirmed, so check the nameplate.
+10 C rise. Carrier's product data gives the fan current as 0.5 A to 2.6 A depending on unit size, so the 8 A
+contacts have a wide margin. On the largest unit (060, 2.6 A) the two 1.0 mm links run slightly over the 10 C
+figure, at an estimated 12 C rise.
 
 **Capacitors.** Rev A's 100 uF part was rated 85 C. Moving to a 5 mm lead pitch allows the 105 C Panasonic FC part,
 which is also cheaper in a 10-pack.
@@ -65,25 +71,44 @@ every line with its source. The original board listed at $1,234.66 at the time.
 ## Checks that were run
 
 * Design rules: 0 errors, every net connected. Smallest gaps: line to 24 V 3.4 mm, line to line 1.6 mm,
-  L2 to other line nets 5.6 mm, 24 V to 24 V 0.7 mm (`reports/drc_report.txt`).
+  L2 to other line nets 3.7 mm, 24 V to 24 V 0.7 mm (`reports/drc_report.txt`).
 * Relay logic, simulated from the routed pad table against Carrier's relay chart and operating sequence:
   12 of 12 cases pass (`reports/logic_check.txt`). Each coil now needs its return path as well as its feed.
+* Connector pin map, compared with the copper traced on original boards: 17 pins, 3 spare positions and the
+  thermostat terminal order all match. The first release fails this check on four pins.
 * Gerber and drill files read back with an independent parser; the `render_*_from_gerbers.png` images are
   drawn from those files.
 
+## Changes in rev B1
+
+* PL1 pin 1 is connected to L1 and PL1 pin 3 to L2. PL1 is the control transformer plug.
+* PL3 pin 6 is connected to L1, and PL2 pin 10 to C.
+* The L1 link to PL3 pin 6 runs on the component side at 1.6 mm, because on one layer it would have to cross
+  the pump trace. All other line-voltage copper is still on the solder side.
+* All copper now keeps 3.0 mm from the unplated hole at TB1, the same distance as the terminal pads.
+* The silkscreen reads REV B1. The renders above were redrawn from the corrected files.
+
+Component values, the BOM and the prices are unchanged.
+
 ## Still open
 
-* Everything listed as unresolved in rev A still applies: the unnamed connector pads, the L2 pin assumption,
-  and the header family and pitch, which were inferred from a photo.
-* The centre pin of the line terminal drops through an unplated hole. Each side has 3.0 mm from the pad to that
-  hole.
+* The header makers are still a best guess. The 3.96 mm pitch and the pin patterns are now confirmed from
+  several photos. The original's line terminal is a top-entry type; this design uses a side-entry screw terminal.
+* PL3-5, PL2-6 and PL2-9 show no copper on the original and are left unconnected. What the unit connects to
+  PL3-6 and PL2-10 is not known.
+* The centre pin of the line terminal drops through an unplated hole. Each side has 3.0 mm from the copper to
+  that hole.
 * The 10-pole terminal had no US listing; its price is a rough conversion of the UK one.
 * A 2N7000 threshold spread still moves the pump delays by roughly 40 percent either way.
-* Routing is automatic apart from three hand-placed line-voltage links (FANA, FANX, FANB).
+* 24 V traces cross over line-voltage traces on the opposite side of the board, including below PL1 where the
+  transformer's line and 24 V pins share one connector.
+* Routing is automatic apart from four hand-placed line-voltage links (FANA, FANX, FANB and the L1 link to PL3-6).
+* Nothing has been built. The checks compare the design with documents and photos, not with a working unit.
 
 ## Fabrication notes
 
 2 layers, 1.6 mm FR-4, 1 oz copper, lead-free HASL, vias tented. One extra unplated 1.4 mm hole at TB1.
+Both sides carry line voltage near PL3.
 
 ## Sources
 

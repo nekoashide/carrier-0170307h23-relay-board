@@ -9,6 +9,12 @@ session configured for `claude-fable-5-2`. The model worked from a distributor l
 Carrier's published wiring diagram, relay datasheets and live distributor prices. A person set the goals and
 approved each step. Nobody has built or tested either board.
 
+**The first release was wrong, and the same process found it.** Later in the same conversation the model
+traced the copper on sharper photos of original boards and found four connector pins it had left unconnected.
+Two of them feed the control transformer, so neither board would have worked in a unit. Both designs are now
+corrected (rev A1 and rev B1). [FINDINGS.md](FINDINGS.md) records the evidence, the method, the original's
+component values and how each conclusion was reached, including a cross-check by three Claude Opus sub-agents.
+
 The subject is the Carrier / Delchi 0170307H23, a relay logic board for 40QA ceiling-suspended fan coils that
 listed at $1,234.66. It has no microcontroller: six relays, eight diodes, eight resistors, seven capacitors and
 one transistor.
@@ -27,6 +33,7 @@ one transistor.
 | First board, with 8 to 10 day board shipping | $143.34 | $67.99 |
 | Design-rule check | 0 errors | 0 errors |
 | Relay-logic check against Carrier's chart | 12 of 12 | 12 of 12 |
+| Connector pin map against the original's traced copper | 17 of 17 | 17 of 17 |
 
 Rev B's saving comes from four changes: dropping the 2 oz copper, using one cheaper relay type in all six
 positions, rewiring one relay so it needs two poles and not three, and replacing an oversized line terminal.
@@ -39,13 +46,17 @@ missing component values, routed the board, wrote its own design-rule and relay-
 and then found the cost reductions. Each revision's README separates what was recovered from what was designed
 and lists what is still a guess.
 
-It did not show that either board works. The checks are the model's own, the connector footprints come from a
-500 pixel photo, the insulation spacings are not a certified design, and no hardware exists.
+It did not show that either board works. The first release passed every check the model had written and was
+still wrong, because those checks tested the design against the model's own reading of Carrier's diagram. The
+error surfaced only when independent evidence was added: photos sharp enough to follow the original's traces.
+The connector makers are still a guess, the insulation spacings are not a certified design, the original's
+resistor values are medium-confidence readings from photos, and no hardware exists.
 
 ## Layout of this repository
 
 Each revision folder holds `docs/` (schematic, layout, renders), `fab/` (Gerbers and drill files), `reports/`
 (check outputs), `src/` (the Python that generated everything) and the BOM, netlist and placement tables.
+`FINDINGS.md` covers the photo evidence and the corrections.
 
 ## License
 

@@ -98,20 +98,21 @@ for x, net in ((65.5, 'L1'), (75.5, 'L2')):
 COMPS.append(dict(ref='TB1', value='2-pole 10 mm PCB terminal block', kind='conn',
                   rect=(60.0, 6.5, 81.0, 19.5), label=(70.5, 21.2)))
 
-PL1 = {1: (None, True), 3: (None, True), 5: ('C', False), 6: ('R', False)}
+# PL1 is the transformer plug: line out on 1 and 3, 24 V back on 5 and 6 (traced on the original)
+PL1 = {1: ('L1', True), 3: ('L2', True), 5: ('C', False), 6: ('R', False)}
 for k, (net, hv) in PL1.items():
     P('PL1', k, 20.4 + 3.96 * (k - 1), 7.5, net, 1.7, 2.3, 3.2, hv=hv)
 COMPS.append(dict(ref='PL1', value='3.96 mm header, 6 way (2,4 omitted)', kind='conn',
                   rect=(17.9, 4.0, 42.7, 11.0), label=(30.3, 12.6)))
 
-PL3 = {1: ('L2', True), 2: ('L2', True), 4: ('PUMP', True), 5: (None, True), 6: (None, True),
+PL3 = {1: ('L2', True), 2: ('L2', True), 4: ('PUMP', True), 5: (None, True), 6: ('L1', True),
        7: ('HI', True), 8: ('MED', True), 9: ('LO', True)}
 for k, (net, hv) in PL3.items():
     P('PL3', k, 89.3, 28.5 + 3.96 * (k - 1), net, 1.7, 3.2, 2.3, hv=hv)
 COMPS.append(dict(ref='PL3', value='3.96 mm header, 10 way (3,10 omitted)', kind='conn',
                   rect=(85.8, 26.0, 92.8, 66.6), label=(82.3, 25.0)))
 
-PL2 = {1: 'C', 2: 'CR1IN', 3: 'R', 4: 'Y', 5: 'YSW', 6: None, 8: 'HTR', 9: None, 10: None}
+PL2 = {1: 'C', 2: 'CR1IN', 3: 'R', 4: 'Y', 5: 'YSW', 6: None, 8: 'HTR', 9: None, 10: 'C'}
 for k, net in PL2.items():
     P('PL2', k, 89.3, 83.1 + 3.96 * (k - 1), net, 1.7, 3.2, 2.3)
 COMPS.append(dict(ref='PL2', value='3.96 mm header, 10 way (7 omitted)', kind='conn',
@@ -195,6 +196,14 @@ PREROUTE = {
               (52.5, 56.5), (52.5, 40.75), (54.5, 38.75), (66.5, 38.75), (66.5, 43.5)]],
     'FANB': [[(32.5, 49.75), (35.5, 49.75), (39.0, 54.6), (42.0, 61.25), (53.5, 61.25), (55.5, 59.25),
               (55.5, 49.25), (57.5, 47.25), (66.5, 47.25), (66.5, 51.0)]],
+}
+
+# One L1 link is hand-placed on the component side. PL3 pin 6 (L1) sits between the pump pin and the
+# fan pins, so on a single layer it would have to cross the pump trace. The original board solves the
+# same crossing by putting one of the two on the component side.
+PRESEED = {
+    'L1': [dict(layer='F', w=1.6, pads=[('PL3', '6')],
+                pts=[(66.5, 26.5), (74.5, 26.5), (74.5, 38.0), (84.8, 48.3), (89.3, 48.3)])],
 }
 
 NETS = {}

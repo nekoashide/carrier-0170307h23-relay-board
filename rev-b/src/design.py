@@ -78,20 +78,21 @@ P('TB1', 'L2', 75.5, 13.5, 'L2', 1.3, 2.6)
 COMPS.append(dict(ref='TB1', value='Phoenix Contact 1935174 (3-pole 5.0 mm, centre unused)', kind='conn',
                   rect=(62.9, 9.3, 78.1, 18.3), label=(81.6, 11.2)))
 
-PL1 = {1: (None, True), 3: (None, True), 5: ('C', False), 6: ('R', False)}
+# PL1 is the transformer plug: line out on 1 and 3, 24 V back on 5 and 6 (traced on the original)
+PL1 = {1: ('L1', True), 3: ('L2', True), 5: ('C', False), 6: ('R', False)}
 for k, (net, hv) in PL1.items():
     P('PL1', k, 20.4 + 3.96 * (k - 1), 7.5, net, 1.7, 2.3, 3.2, hv=hv)
 COMPS.append(dict(ref='PL1', value='Molex 26-60-4060 (pins 2,4 pulled)', kind='conn',
                   rect=(17.9, 4.0, 42.7, 11.0), label=(30.3, 12.6)))
 
-PL3 = {1: ('L2', True), 2: ('L2', True), 4: ('PUMP', True), 5: (None, True), 6: (None, True),
+PL3 = {1: ('L2', True), 2: ('L2', True), 4: ('PUMP', True), 5: (None, True), 6: ('L1', True),
        7: ('HI', True), 8: ('MED', True), 9: ('LO', True)}
 for k, (net, hv) in PL3.items():
     P('PL3', k, 89.3, 28.5 + 3.96 * (k - 1), net, 1.7, 3.2, 2.3, hv=hv)
 COMPS.append(dict(ref='PL3', value='Molex 26-60-4100 (pins 3,10 pulled)', kind='conn',
                   rect=(85.8, 26.0, 92.8, 66.6), label=(82.3, 25.0)))
 
-PL2 = {1: 'C', 2: 'CR1IN', 3: 'R', 4: 'Y', 5: 'YSW', 6: None, 8: 'HTR', 9: None, 10: None}
+PL2 = {1: 'C', 2: 'CR1IN', 3: 'R', 4: 'Y', 5: 'YSW', 6: None, 8: 'HTR', 9: None, 10: 'C'}
 for k, net in PL2.items():
     P('PL2', k, 89.3, 83.1 + 3.96 * (k - 1), net, 1.7, 3.2, 2.3)
 COMPS.append(dict(ref='PL2', value='Molex 26-60-4100 (pin 7 pulled)', kind='conn',
@@ -172,7 +173,7 @@ def width(n):
 VIA_D, VIA_DRILL = 1.3, 0.6
 EDGE_CLR = 1.0
 HOLE_KEEP = HOLE_D / 2 + 1.5
-PIN_KEEP = 1.0              # copper to the edge of an unplated pin hole
+PIN_KEEP = 3.0              # copper to the edge of the unplated pin hole: same 3.0 mm the TB1 pads keep
 
 # Three line-voltage links are placed by hand: they thread lanes between relay pins and the
 # one gap between the CR2 contacts and the FR2 coil, which a 0.5 mm routing grid cannot split.
@@ -184,6 +185,14 @@ PREROUTE = {
               (66.5, 43.5)]],
     'FANB': [[(34.04, 42.5), (36.5, 42.5), (38.5, 44.5), (38.5, 54.2), (42.0, 61.25), (53.5, 61.25),
               (55.5, 59.25), (55.5, 49.25), (57.5, 47.25), (66.5, 47.25), (66.5, 51.0)]],
+}
+
+# One L1 link is hand-placed on the component side. PL3 pin 6 (L1) sits between the pump pin and the
+# fan pins, so on a single layer it would have to cross the pump trace. The original board solves the
+# same crossing by putting one of the two on the component side. The 1.6 mm width fits the 3.96 mm pin pitch.
+PRESEED = {
+    'L1': [dict(layer='F', w=1.6, pads=[('PL3', '6')],
+                pts=[(66.5, 26.5), (68.75, 30.25), (75.25, 30.25), (75.25, 38.0), (85.55, 48.3), (89.3, 48.3)])],
 }
 
 NETS = {}
