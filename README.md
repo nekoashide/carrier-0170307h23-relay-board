@@ -1,13 +1,13 @@
 # Fan-coil relay board: an AI design-refinement experiment
 
-> **Line voltage.** These boards switch 208/230 V. Both revisions are unbuilt, untested thought exercises with no
+> **Line voltage.** These boards switch 208/230 V. All three revisions are unbuilt, untested thought exercises with no
 > safety certification. This is not a Carrier product and is not affiliated with Carrier or any vendor named here.
 
 This repository explores the capabilities of Fable, Anthropic's Claude Fable model, to reverse-engineer a
-hardware design and then refine it to save cost. Both revisions were produced in one conversation, in a
+hardware design, refine it to save cost, and then harden it. All three revisions were produced in one conversation, in a
 session configured for `claude-fable-5-2`. The model worked from a distributor listing with three photos,
 Carrier's published wiring diagram, relay datasheets and live distributor prices. A person set the goals and
-approved each step. Nobody has built or tested either board.
+approved each step. Nobody has built or tested any of the boards.
 
 **The first release was wrong, and the same process found it.** Later in the same conversation the model
 traced the copper on sharper photos of original boards and found four connector pins it had left unconnected.
@@ -21,23 +21,30 @@ one transistor.
 
 ![Rev B, rendered from the Gerbers](rev-b/docs/render_top_from_gerbers.png)
 
-## The two revisions
+## The three revisions
 
-| | [Rev A](rev-a/) | [Rev B](rev-b/) |
-|---|---|---|
-| Goal | Reproduce the board from photos and Carrier's diagram | Same behaviour and fit, lower cost |
-| Relays | Finder 40.52 x3, 40.31 x2, 55.13 x1 | TE Schrack RT424024 x6 |
-| Copper | 2 oz recommended | 1 oz with wider line traces |
-| Parts | $80.83 | $43.18 |
-| Five bare boards | $49.80 | $12.10 |
-| First board, with 8 to 10 day board shipping | $143.34 | $67.99 |
-| Design-rule check | 0 errors | 0 errors |
-| Relay-logic check against Carrier's chart | 12 of 12 | 12 of 12 |
-| Connector pin map against the original's traced copper | 17 of 17 | 17 of 17 |
+| | [Rev A](rev-a/) | [Rev B](rev-b/) | [Rev C](rev-c/) |
+|---|---|---|---|
+| Goal | Reproduce the board from photos and Carrier's diagram | Same behaviour and fit, lower cost | Rev B hardened against the original's likely failure points |
+| Relays | Finder 40.52 x3, 40.31 x2, 55.13 x1 | TE Schrack RT424024 x6 | TE Schrack RTE24024 x6, sealed |
+| Pump timer | Slow ramp into a MOSFET | Same | CMOS 555 threshold switch, snap action |
+| Protection | None | None | Fuse, two varistors, an LED per relay |
+| Copper | 2 oz recommended | 1 oz with wider line traces | 1 oz |
+| Parts | $80.83 | $43.18 | $61.16 |
+| Five bare boards | $49.80 | $12.10 | $12.10 |
+| First board, with 8 to 10 day board shipping | $143.34 | $67.99 | $85.97 |
+| Design-rule check | 0 errors | 0 errors | 0 errors |
+| Relay-logic check against Carrier's chart | 12 of 12 | 12 of 12 | 12 of 12 |
+| Connector pin map against the original's traced copper | 17 of 17 | 17 of 17 | 17 of 17 |
 
 Rev B's saving comes from four changes: dropping the 2 oz copper, using one cheaper relay type in all six
 positions, rewiring one relay so it needs two poles and not three, and replacing an oversized line terminal.
 [rev-b/README.md](rev-b/README.md) explains each one.
+
+Rev C spends $18 of that saving on reliability. The original's weak points were worked out from its part
+values, and rev C addresses the ones rev B left: the slowly switched pump relay, unsealed relays, and the
+lack of a fuse or surge suppression. [rev-c/README.md](rev-c/README.md) lists what it does and where it
+departs from what was first proposed.
 
 ## What the experiment did and did not show
 

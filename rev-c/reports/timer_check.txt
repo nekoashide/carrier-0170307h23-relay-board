@@ -1,0 +1,41 @@
+Rev C pump delay: TLC555 threshold switch, R1 110k (to VCC), R2 22k (through Q2 during an O call), C2 1000 uF.
+Carrier chart: pump on 30 s after the call starts, off 100 s after it ends.
+Closed form: on = (R1||R2) C ln((1-a)/(1/3-a)) = 29.5 s, off = R1 C ln(3(1-a)) = 100.8 s, a = R2/(R1+R2)
+Nominal simulation: on-delay 29.5 s, off-delay 100.8 s
+
+Tolerance corners (C2 +/-20 %, resistors 1 %):
+   C2 -20 %   on  23.6 s   off   80.6 s
+   nominal    on  29.5 s   off  100.8 s
+   C2 +20 %   on  35.4 s   off  121.0 s
+   worst spread: on 24.0 to 34.9 s, off 79.5 to 122.6 s
+
+Supply voltage has no effect on the delays (thresholds are ratios of VCC):
+   VCC  8.0 V   on  29.5 s   off  100.8 s
+   VCC 10.0 V   on  29.5 s   off  100.8 s
+   VCC 12.0 V   on  29.5 s   off  100.8 s
+
+Capacitor leakage (C2 ages): the off-delay lengthens, and past about 36 uA the pump stays on. It never fails to start.
+   leakage    0 uA   on  29.5 s   off  100.8 s
+   leakage    1 uA   on  29.4 s   off  102.9 s
+   leakage    5 uA   on  28.9 s   off  111.9 s
+   leakage   10 uA   on  28.2 s   off  125.6 s
+   leakage   20 uA   on  27.1 s   off  166.4 s
+   leakage   30 uA   on  26.0 s   off  257.1 s
+   leakage   40 uA   on  25.1 s   off never (pump stays on)
+
+Power-up with C2 empty: the pump runs for 121 s, then stops.
+A 20 s call (shorter than the on-delay): pump does not start
+
+Timer supply: R9 10k from the pump-relay rail to a 12 V zener.
+   rail 19.3 V (relay on, 20.4 VAC): 0.73 mA available, R9 dissipates    5 mW
+   rail 22.8 V (relay on, 24 VAC): 1.08 mA available, R9 dissipates   12 mW
+   rail 33.2 V (relay off, 24 VAC): 2.12 mA available, R9 dissipates   45 mW
+   rail 38.8 V (relay off, 28 VAC): 2.68 mA available, R9 dissipates   72 mW
+   TLC555 draws up to 0.36 mA; the timing network and pull-downs up to 0.11 mA. If the rail is too low for the zener to
+   conduct, VCC simply sags and the delays do not change.
+
+O-call detector: D2 peak-charges C9 (1 uF); R10/R11 divide it for the Q2 gate.
+   20.4 VAC: C9 28.1 V, Q2 gate  9.0 V (2N7000 needs 3 V at most, 20 V limit)
+   24.0 VAC: C9 33.2 V, Q2 gate 10.6 V (2N7000 needs 3 V at most, 20 V limit)
+   28.0 VAC: C9 38.9 V, Q2 gate 12.4 V (2N7000 needs 3 V at most, 20 V limit)
+   After the call ends the gate falls below 0.8 V in 0.39 s.

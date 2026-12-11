@@ -1,0 +1,9 @@
+minimum spacings found:
+   LV-LV (0.651, 'CR1P', 'PDRP', 'B')
+   HV-LV (3.4, 'FANX', 'FRET', 'B')
+   HV-HV (1.6, 'FANB', 'FANX', 'B')
+   L2-HV (3.4, 'L1', 'L2', 'F')
+   hole (1.938, '53.8,6.5', 'B')
+   pin-hole (3.0, '70.5,13.5', 'B')
+   drill-drill (1.45,)
+0 DRC errors

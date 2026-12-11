@@ -179,6 +179,13 @@ So the likely history is one artwork used for three decades with second-source p
 Component values were not changed. They were designed against the relay datasheets and still meet them, and
 the original's values are medium-confidence readings.
 
+## What followed: rev C
+
+The part values above were also used to work out where the original is most likely to fail: CR1's thin coil
+voltage margin, the 85 C capacitors, the slowly switched pump relay, unsealed relays, and no fuse or surge
+suppression. [Rev C](rev-c/) is rev B1 with those addressed. That list is an engineering judgement from the
+design, not a field record; no failure data for this board was found.
+
 ## Still open
 
 * The header maker. The pitch (3.96 mm) and the pin patterns are confirmed, but no maker's mark is legible.

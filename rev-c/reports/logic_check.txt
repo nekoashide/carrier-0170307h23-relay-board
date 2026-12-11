@@ -1,0 +1,15 @@
+ok  idle (R only)                      fan=-     Y1=0 pump=0 heater=0 relays=['CR1']
+ok  fan LOW  (G1)                      fan=LOW   Y1=0 pump=0 heater=0 relays=['CR1', 'FR1']
+ok  fan MED  (G1+G2)                   fan=MED   Y1=0 pump=0 heater=0 relays=['CR1', 'FR1', 'FR2']
+ok  fan HIGH (G2)                      fan=HIGH  Y1=0 pump=0 heater=0 relays=['CR1', 'FR2']
+ok  cooling (Y+O+G1)                   fan=LOW   Y1=1 pump=1 heater=0 relays=['CR1', 'FR1', 'PDR']
+ok  cooling, freeze stat open          fan=LOW   Y1=0 pump=1 heater=0 relays=['CR1', 'FR1', 'PDR']
+ok  cooling, condensate switch open    fan=-     Y1=0 pump=1 heater=0 relays=['PDR']
+ok  heating (Y+H1+G2)                  fan=HIGH  Y1=1 pump=0 heater=0 relays=['CR1', 'CR2', 'FR2']
+ok  heating, freeze stat open          fan=LOW   Y1=1 pump=0 heater=0 relays=['CR1', 'CR2', 'FR1']
+ok  heating, condensate switch open    fan=LOW   Y1=1 pump=0 heater=0 relays=['CR1', 'CR2', 'FR1']
+ok  aux heat (H2)                      fan=HIGH  Y1=0 pump=0 heater=1 relays=['CR1', 'FR2']
+ok  defrost (W2 with H2+G2)            fan=-     Y1=1 pump=0 heater=0 relays=['CR1', 'CR2', 'DR', 'FR2']
+logic check: PASS
+connector pin map vs traced original (17 pins, 3 spares, TB2 order): PASS
+rev C wiring (fuse, varistors, timer, 6 indicators): PASS
