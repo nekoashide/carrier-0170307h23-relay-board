@@ -1,0 +1,15 @@
+Qty needed,Qty bought,Part,Manufacturer part number,Unit price USD,Line USD,Distributor,Note
+6,6,Relay DPDT 8 A 24 VDC,TE Schrack RT424024,4.57,27.42,Newark,
+8,10,Diode 1N4007,onsemi 1N4007G,0.158,1.58,Newark,10+ price
+6,6,Resistor 110 ohm 1 W,Vishay PR01 series,0.27,1.62,DigiKey,Price read from the 560 ohm part of the same series
+1,1,Resistor 110k 1 % 0.25 W,Yageo MFR-25FBF52-110K,0.10,0.10,DigiKey,
+1,1,Resistor 91k 1 % 0.25 W,Yageo MFR-25 series,0.10,0.10,DigiKey,Price read from the 110k part
+6,10,Capacitor 100 uF 63 V 105 C,Panasonic EEU-FC1J101,0.391,3.91,Newark,10+ price
+1,1,Capacitor 1000 uF 25 V 105 C,Panasonic EEUFR1E102L,1.50,1.50,Newark,
+1,1,MOSFET 2N7000,onsemi 2N7000,0.698,0.70,Newark,
+2,2,Header 3.96 mm 10-way,Molex 26-60-4100,0.97,1.94,DigiKey,
+1,1,Header 3.96 mm 6-way,Molex 26-60-4060,0.592,0.59,Newark,
+1,1,Terminal block 10-pole 5.0 mm,Phoenix Contact 1935242,3.00,3.00,Farnell UK,No US listing found; GBP 2.19 converted roughly
+1,1,Terminal block 3-pole 5.0 mm,Phoenix Contact 1935174,0.72,0.72,DigiKey,
+,,Parts total,,,43.18,,
+5,5,Bare PCB 94.5 x 146 mm 2-layer 1 oz lead-free HASL,,,12.10,JLCPCB,Live quote for 5 boards; shipping 12.71 (8-10 days) or 25.08 (UPS)

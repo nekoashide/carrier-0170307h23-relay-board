@@ -1,80 +1,52 @@
-# Fan-coil relay board, functional replacement for Carrier / Delchi 0170307H23 (rev A)
+# Fan-coil relay board: an AI design-refinement experiment
 
-> **Line voltage.** This board switches 208/230 V. The design is an unbuilt, untested thought exercise with no
-> safety certification. It is not a Carrier product and is not affiliated with Carrier or Finder.
+> **Line voltage.** These boards switch 208/230 V. Both revisions are unbuilt, untested thought exercises with no
+> safety certification. This is not a Carrier product and is not affiliated with Carrier or any vendor named here.
 
-![Top side, rendered from the Gerbers](docs/render_top_from_gerbers.png)
+This repository explores the capabilities of Fable, Anthropic's Claude Fable model, to reverse-engineer a
+hardware design and then refine it to save cost. Both revisions were produced in one conversation, in a
+session configured for `claude-fable-5-2`. The model worked from a distributor listing with three photos,
+Carrier's published wiring diagram, relay datasheets and live distributor prices. A person set the goals and
+approved each step. Nobody has built or tested either board.
 
-![Schematic](docs/schematic.png)
+The subject is the Carrier / Delchi 0170307H23, a relay logic board for 40QA ceiling-suspended fan coils that
+listed at $1,234.66. It has no microcontroller: six relays, eight diodes, eight resistors, seven capacitors and
+one transistor.
 
-![Both copper layers](docs/layout_xray.png)
+![Rev B, rendered from the Gerbers](rev-b/docs/render_top_from_gerbers.png)
 
-A thought-exercise design. Nothing here has been built or powered.
+## The two revisions
 
-## What is recovered and what is designed
+| | [Rev A](rev-a/) | [Rev B](rev-b/) |
+|---|---|---|
+| Goal | Reproduce the board from photos and Carrier's diagram | Same behaviour and fit, lower cost |
+| Relays | Finder 40.52 x3, 40.31 x2, 55.13 x1 | TE Schrack RT424024 x6 |
+| Copper | 2 oz recommended | 1 oz with wider line traces |
+| Parts | $80.83 | $43.18 |
+| Five bare boards | $49.80 | $12.10 |
+| First board, with 8 to 10 day board shipping | $143.34 | $67.99 |
+| Design-rule check | 0 errors | 0 errors |
+| Relay-logic check against Carrier's chart | 12 of 12 | 12 of 12 |
 
-| Item | Basis |
-|---|---|
-| Relay types and count (3x 40.52, 2x 40.31, 1x 55.13, all 24 VDC coils) | Read from the relay labels in the listing photos |
-| Which contact does what, connector pin functions | Carrier wiring diagram A07271 (product data 40QAC-Q-1PD, p. 38), where on-board wiring is drawn bold |
-| Relay, connector and mounting-hole positions, board size 94.5 x 146 mm | Scaled from the solder-side photo using relay pin pitch as the ruler, about +/-0.5 mm |
-| Part count (8 diodes, 8 resistors, 7 electrolytics, 1 transistor) | Counted in the photos; this design uses the same set and designators |
-| Every resistor and capacitor value, diode type, Q1 type | Designed. No marking is legible at 500 px |
-| Copper routing | New. The original traces cannot be followed under the relays |
+Rev B's saving comes from four changes: dropping the 2 oz copper, using one cheaper relay type in all six
+positions, rewiring one relay so it needs two poles and not three, and replacing an oversized line terminal.
+[rev-b/README.md](rev-b/README.md) explains each one.
 
-## How the circuit works
+## What the experiment did and did not show
 
-Each thermostat call is 24 VAC. A diode half-wave rectifies it, a 56 ohm resistor limits the charging
-pulse and a 100 or 220 uF capacitor holds the DC relay coil through the gaps. The capacitor also absorbs
-the coil's stored energy at turn-off, so those five channels need no flyback diode. `reports/operating_points.txt`
-has the simulated coil voltages from 21.6 to 28 VAC.
+The model recovered the netlist from Carrier's own diagram, measured the layout from a photo, designed the
+missing component values, routed the board, wrote its own design-rule and relay-logic checks, priced the parts
+and then found the cost reductions. Each revision's README separates what was recovered from what was designed
+and lists what is still a guess.
 
-The pump delay relay is fed from R (always on) and switched by Q1. The O call charges C2 through R1 while
-R2 bleeds it, so the gate crosses threshold about 30 s after the call starts and falls back about 95 s after
-it ends. Carrier's chart says 30 s and 100 s. A 2N7000 threshold can sit anywhere from 0.8 to 3 V, which
-moves those times by roughly +/-40 %. Trim R1 if it matters.
+It did not show that either board works. The checks are the model's own, the connector footprints come from a
+500 pixel photo, the insulation spacings are not a certified design, and no hardware exists.
 
-## Checks that were run
+## Layout of this repository
 
-* Design rules, checked with separate geometry code from the router: 0 errors, every net connected.
-  Smallest gaps found: line to 24 V 3.4 mm, line to line 1.66 mm, L2 to other line nets 5.0 mm, 24 V to 24 V 0.7 mm.
-* Relay logic, simulated from the routed pad table against Carrier's relay chart and operating sequence:
-  12 of 12 cases pass (`reports/logic_check.txt`).
-* Gerber and drill files read back with an independent parser; the two `render_*_from_gerbers.png`
-  images are drawn from those files, not from the design data.
-
-## Not resolved
-
-* Pads exist on the original at PL1-1, PL1-3, PL3-5, PL3-6, PL2-6, PL2-9 and PL2-10. Carrier's diagram does
-  not name them. They are left unconnected here. The diagram shows L2 fanning out to three unmarked
-  terminals; this design takes it to PL3-1 and PL3-2, which is an assumption.
-* TB1 and the 3.96 mm headers: pitch and pin positions come from the photo. The connector families are a
-  best guess. Measure a real board or the harness before ordering.
-* Line to 24 V spacing is 3.2 mm by rule. That is not a certified insulation design. The 40.52 relay's own
-  pin spacing caps it near 5 mm wherever one relay carries both.
-* 24 V traces cross over line-voltage traces on the opposite side of the board in the FR2/PDR coil corridor.
-* Routing is automatic apart from two hand-placed links (FANX, FANB). It is electrically clean, not tidy.
-
-## Fabrication notes
-
-2 layers, 1.6 mm FR-4, 2 oz copper recommended (line traces are 1.6 mm, two links 1.0 mm), vias tented.
-
-## Files
-
-| Path | Contents |
-|---|---|
-| `docs/` | Schematic (PDF and PNG), annotated two-layer layout, renders drawn from the Gerbers |
-| `fab/` | Gerbers (copper, mask, silkscreen, outline) and Excellon drill files |
-| `bom.csv`, `netlist.csv`, `placement.csv` | Parts, nets with their basis, pad coordinates |
-| `reports/` | Design-rule check, relay-logic check, simulated coil voltages and timer delays |
-| `src/` | Python scripts that generated everything (`design.py` is the source of truth) |
-
-## Sources
-
-* [Carrier 40QAC/40QAQ product data, wiring diagram A07271](https://americancoolingandheating.com/wp-content/uploads/carrier-product-data-specifications/40QAC-Q-1PD.pdf)
-* [Finder 40 series datasheet](https://cdn.findernet.com/app/uploads/S40EN.pdf)
-* [Finder 55 series datasheet](https://cdn.findernet.com/app/uploads/S55EN.pdf)
+Each revision folder holds `docs/` (schematic, layout, renders), `fab/` (Gerbers and drill files), `reports/`
+(check outputs), `src/` (the Python that generated everything) and the BOM, netlist and placement tables.
 
 ## License
 
-MIT, see `LICENSE`. It covers the design files, documentation and scripts in this repository.
+MIT, see `LICENSE`.

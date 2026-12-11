@@ -1,0 +1,23 @@
+Rev B half-wave coil drive, simulated: 110R + 100uF into the RT424024 coil (1440 ohm).
+TE datasheet: operate 16.8 V, release 2.4 V, operative range IEC 61810 class 2 (85-110 percent of rated = 20.4-26.4 V).
+Mean / ripple-minimum coil voltage (V), series-resistor dissipation (W):
+   20.4 VAC: 19.3 / 18.5 V   0.09 W   below 85 percent, still above the 16.8 V operate voltage
+   21.6 VAC: 20.5 / 19.6 V   0.11 W   inside 20.4-26.4 V
+   24.0 VAC: 22.8 / 21.8 V   0.13 W   inside 20.4-26.4 V
+   26.4 VAC: 25.1 / 24.0 V   0.16 W   inside 20.4-26.4 V
+   27.0 VAC: 25.7 / 24.6 V   0.17 W   inside 20.4-26.4 V
+   28.0 VAC: 26.7 / 25.5 V   0.18 W   above the 110 percent limit by 0.3 V
+Pump delay timer (unchanged from rev A), R1 110k, R2 91k, C2 1000uF, ideal capacitor: on-delay s / gate plateau V / off-delay s
+   21.6 VAC, gate threshold 1.5 V:  20.4 /  5.6 / 126.7
+   21.6 VAC, gate threshold 2.3 V:  34.7 /  5.6 /  85.6
+   21.6 VAC, gate threshold 3.0 V:  50.2 /  5.6 /  60.4
+   24.0 VAC, gate threshold 1.5 V:  18.0 /  6.3 / 136.5
+   24.0 VAC, gate threshold 2.3 V:  30.1 /  6.3 /  95.4
+   24.0 VAC, gate threshold 3.0 V:  42.9 /  6.3 /  70.3
+   26.4 VAC, gate threshold 1.5 V:  16.1 /  6.9 / 145.4
+   26.4 VAC, gate threshold 2.3 V:  26.7 /  6.9 / 104.3
+   26.4 VAC, gate threshold 3.0 V:  37.5 /  6.9 /  79.1
+Trace current for a given temperature rise, 1 oz outer copper (IPC-2221 estimate):
+   1.0 mm: 2.4 A at 10 C rise, 3.2 A at 20 C rise
+   1.6 mm: 3.4 A at 10 C rise, 4.6 A at 20 C rise
+   2.0 mm: 4.0 A at 10 C rise, 5.4 A at 20 C rise
