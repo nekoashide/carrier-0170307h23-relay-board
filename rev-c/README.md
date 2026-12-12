@@ -7,6 +7,14 @@ Rev C keeps rev B1's outline, mounting holes, harness connectors and relay logic
 changes the pump timer, aimed at the ways the original board is most likely to fail. A first board costs
 about $86, against about $68 for rev B.
 
+![3D render, front](docs/render_3d_front.png)
+
+![3D render, connector side](docs/render_3d_connector_side.png)
+
+The two images above are computer renders, not photographs. The board surface is the Gerber artwork and every
+part sits at its designed position, but the part bodies are generic models. The fuse sits behind the two blue
+varistors in the second view. `src/render3d/` holds the three.js scene that draws them.
+
 ![Top side, rendered from the Gerbers](docs/render_top_from_gerbers.png)
 
 ![Schematic](docs/schematic.png)
@@ -130,7 +138,6 @@ layer count are the same.
 * Some silkscreen labels for the indicator parts overlap relay outlines.
 * Two line-voltage links run on the component side: one to RV2 and PL3-6, one to RV1. The rest are on the
   solder side. 24 V traces cross over line-voltage traces on the opposite side of the board.
-* No 3D render was made for rev C.
 
 ## Fabrication notes
 
