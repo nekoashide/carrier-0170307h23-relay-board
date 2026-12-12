@@ -1,0 +1,90 @@
+Net,Class,Trace width mm,Pins,Basis
+C,24V,0.5,PL1.5 TB2.7 PL2.1 PL2.10 TP1.1 TVS1.2 LD7.K CR1.24 D13.2 D14.2 D23.2 D24.2 D53.2 D54.2 C1.1 C11.2 C12.2 Q1.S U1.5 U1.10 U1.7 U2.5 U2.10 U2.7 U3.7 C8.2 C14.2 C10.1 C15.2 Q2.S C9.1 R11.2 DZ1.2 C16.2 JP1.2 LD8.K,Carrier wiring diagram A07271; PL2-10 from copper traced on original boards
+CR1A,24V,0.5,R8.1 D51.2 D52.2,designed (coil driver / timer internal node)
+CR1IN,24V,0.5,PL2.2 CR2.14 R8.2,Carrier wiring diagram A07271
+CR1N,24V,0.5,CR1.A2 R18.1 C7.1 D51.1 D54.1,designed (coil driver / timer internal node)
+CR1P,24V,0.5,CR1.A1 LD6.A C7.2 D52.1 D53.1,designed (coil driver / timer internal node)
+CR2A,24V,0.5,R5.1 D21.2 D22.2,designed (coil driver / timer internal node)
+CR2N,24V,0.5,CR2.A2 R15.1 C4.1 D21.1 D24.1,designed (coil driver / timer internal node)
+CR2P,24V,0.5,CR2.A1 LD3.A C4.2 D22.1 D23.1,designed (coil driver / timer internal node)
+CTC1,24V,0.5,U1.2 C2.2,designed (coil driver / timer internal node)
+CTC2,24V,0.5,U2.2 C13.2,designed (coil driver / timer internal node)
+DRA,24V,0.5,R4.1 D11.2 D12.2,designed (coil driver / timer internal node)
+DRN,24V,0.5,DR.A2 R13.1 C3.1 D11.1 D14.1,designed (coil driver / timer internal node)
+DRP,24V,0.5,DR.A1 LD1.A C3.2 D12.1 D13.1,designed (coil driver / timer internal node)
+FANA,line,1.2,DR.12 FR1.21 FR1.11,Carrier wiring diagram A07271
+FANB,line,1.2,FR1.24 FR1.14 FR2.11,Carrier wiring diagram A07271
+FANX,line,1.2,FR1.22 FR1.12 FR2.21,Carrier wiring diagram A07271
+FR1A,24V,0.5,R6.1 D31.2 D32.2,designed (coil driver / timer internal node)
+FR1N,24V,0.5,FR1.A2 R14.1 C5.1 D31.1 D34.1,designed (coil driver / timer internal node)
+FR1P,24V,0.5,FR1.A1 LD2.A C5.2 D32.1 D33.1,designed (coil driver / timer internal node)
+FR2A,24V,0.5,R7.1 D41.2 D42.2,designed (coil driver / timer internal node)
+FR2N,24V,0.5,FR2.A2 R16.1 C6.1 D41.1 D44.1,designed (coil driver / timer internal node)
+FR2P,24V,0.5,FR2.A1 LD4.A C6.2 D42.1 D43.1,designed (coil driver / timer internal node)
+FRET,24V,0.5,CR1.21 D33.2 D34.2 D43.2 D44.2,designed (coil driver / timer internal node)
+G1,24V,0.5,TB2.2 R6.2,Carrier wiring diagram A07271
+G2,24V,0.5,TB2.1 R7.2,Carrier wiring diagram A07271
+GATE,24V,0.5,Q1.G R12.2 R25.2,designed (coil driver / timer internal node)
+H1,24V,0.5,TB2.9 R5.2,Carrier wiring diagram A07271
+H2,24V,0.5,DR.22 TB2.10,Carrier wiring diagram A07271
+HI,line,1.2,FR2.24 PL3.7,Carrier wiring diagram A07271
+HTR,24V,0.5,DR.21 DR.24 PL2.8,Carrier wiring diagram A07271
+L1,line,1.6,TB1.L1 F2.1,Carrier wiring diagram A07271
+L1F,line,1.6,DR.11 DR.14 PDR.21 PDR.11 PL1.1 PL3.6 F2.2 RV1.1,L1 after fuse F2 (rev D); PL1-1 and PL3-6 from copper traced on original boards
+L2,line,1.6,TB1.L2 F1.1,Carrier wiring diagram A07271
+L2F,line,1.6,PL1.3 PL3.1 PL3.2 F1.2 RV1.2 C20.1,"L2 after fuse F1; PL1-3, PL3-1 and PL3-2 from copper traced on original boards"
+L7A,24V,0.5,D9.2 R19.1,designed (coil driver / timer internal node)
+LD1K,24V,0.5,R13.2 LD1.K,designed (coil driver / timer internal node)
+LD2K,24V,0.5,R14.2 LD2.K,designed (coil driver / timer internal node)
+LD3K,24V,0.5,R15.2 LD3.K,designed (coil driver / timer internal node)
+LD4K,24V,0.5,R16.2 LD4.K,designed (coil driver / timer internal node)
+LD5K,24V,0.5,R17.2 LD5.K,designed (coil driver / timer internal node)
+LD6K,24V,0.5,R18.2 LD6.K,designed (coil driver / timer internal node)
+LD7A,24V,0.5,R19.2 LD7.A,designed (coil driver / timer internal node)
+LD8A,24V,0.5,R20.2 LD8.A,designed (coil driver / timer internal node)
+LO,line,1.2,FR2.12 PL3.9,Carrier wiring diagram A07271
+MED,line,1.2,FR2.14 PL3.8,Carrier wiring diagram A07271
+NO,24V,0.5,U1.6 U3.1 U3.2 Q2.D R26.2,designed (coil driver / timer internal node)
+NPQ,24V,0.5,U3.10 U3.6,designed (coil driver / timer internal node)
+NR,24V,0.5,U2.8 U3.8,designed (coil driver / timer internal node)
+NS,24V,0.5,U1.8 R24.1,designed (coil driver / timer internal node)
+NSP,24V,0.5,U3.5 R24.2 C15.1,designed (coil driver / timer internal node)
+O,24V,0.5,TB2.6 D2.1,Carrier wiring diagram A07271
+OC,24V,0.5,U2.6 U3.3 R20.1,designed (coil driver / timer internal node)
+OG,24V,0.5,Q2.G R10.1 R11.1,designed (coil driver / timer internal node)
+OPK,24V,0.5,D2.2 R10.2 C9.2,designed (coil driver / timer internal node)
+PDRD,24V,0.5,PDR.A2 R17.1 D3.2 Q1.D,designed (coil driver / timer internal node)
+PDRP,24V,0.5,PDR.A1 LD5.A C1.2 C11.1 C12.1 R3.1 D3.1 R9.1,designed (coil driver / timer internal node)
+PDRS,24V,0.5,D1.2 R3.2,designed (coil driver / timer internal node)
+PQ,24V,0.5,U3.4 U3.9 R25.1 TP5.1,designed (coil driver / timer internal node)
+PUMP,line,1.2,PDR.24 PDR.14 PL3.4 R21.2,Carrier wiring diagram A07271
+R,24V,0.5,TB2.5 PL2.3 F3.2 TVS1.1 D9.1 CR2.11 D1.1,Carrier wiring diagram A07271
+RIN,24V,0.5,PL1.6 F3.1,"24 V from the transformer plug (PL1-6, traced on original boards), ahead of F3"
+RS1,24V,0.5,U1.3 R2.2,designed (coil driver / timer internal node)
+RS2,24V,0.5,U2.3 R23.2,designed (coil driver / timer internal node)
+RTC1,24V,0.5,U1.1 R1.2,designed (coil driver / timer internal node)
+RTC2,24V,0.5,U2.1 R22.2,designed (coil driver / timer internal node)
+SNB,line,1.2,C20.2 R21.1,designed (coil driver / timer internal node)
+TESTB,24V,0.5,U1.13 U2.13 R27.2 JP1.1,designed (coil driver / timer internal node)
+VDD,24V,0.5,R12.1 U1.14 U1.12 U1.9 U2.14 U2.12 U2.9 U3.14 U3.13 U3.12 C8.1 C14.1 C10.2 R26.1 R9.2 DZ1.1 C16.1 R27.1 TP3.1,designed (coil driver / timer internal node)
+W2,24V,0.5,TB2.8 R4.2,Carrier wiring diagram A07271
+X1,24V,0.5,R1.1 C2.1 R2.1,designed (coil driver / timer internal node)
+X2,24V,0.5,R22.1 C13.1 R23.1,designed (coil driver / timer internal node)
+Y,24V,0.5,TB2.4 PL2.4 CR2.21,Carrier wiring diagram A07271
+Y1,24V,0.5,TB2.3 CR1.11,Carrier wiring diagram A07271
+YSW,24V,0.5,PL2.5 CR2.24 CR1.14,Carrier wiring diagram A07271
+~FR2.22,line,,FR2.22,unused relay contact
+~PDR.22,line,,PDR.22,unused relay contact
+~PDR.12,line,,PDR.12,unused relay contact
+~PL3.5,line,,PL3.5,pad present on original with no copper on either side
+~PL2.6,24V,,PL2.6,pad present on original with no copper on either side
+~PL2.9,24V,,PL2.9,pad present on original with no copper on either side
+~CR2.22,24V,,CR2.22,unused relay contact
+~CR2.12,24V,,CR2.12,unused relay contact
+~CR1.22,24V,,CR1.22,unused relay contact
+~CR1.12,24V,,CR1.12,unused relay contact
+~U1.4,24V,,U1.4,unused relay contact
+~U1.11,24V,,U1.11,unused relay contact
+~U2.4,24V,,U2.4,unused relay contact
+~U2.11,24V,,U2.11,unused relay contact
+~U3.11,24V,,U3.11,unused relay contact

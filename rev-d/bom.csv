@@ -1,0 +1,43 @@
+Qty,References,Value / part,Notes
+3,DR CR2 CR1,TE Schrack RTE25024,"Sealed 2-pole 8 A, gold-plated AgNi contacts for the 24 V signal circuits: CR1, CR2 and DR (DR also switches the fan feed on its other pole)."
+2,FR1 PDR,TE Schrack RTD14024,"Sealed 1-pole 16 A, AgNi, 24 VDC coil 1440 ohm. FR1 (fan feed) and PDR (pump). Its doubled pins use the RT2 hole pattern; check the 16 A pin drawing before ordering. RTE24024 fits the same pads if it differs."
+1,FR2,TE Schrack RTE24024,"Sealed 2-pole 8 A, AgNi, 24 VDC coil 1440 ohm. FR2 (speed selection, both poles used)."
+1,TB1,"Phoenix Contact 1935174 (3-pole 5.0 mm, centre unused)",Line terminal. Centre pole left empty so L1 and L2 sit 10 mm apart; its pin drops through an unplated hole.
+1,PL1,"Molex 26-60-4060 (pins 2,4 pulled)","KK 396-style header. Pitch and pin pattern confirmed from photos; the maker is a best guess, so check the harness."
+1,PL3,"Molex 26-60-4100 (pins 3,10 pulled)","KK 396-style header. Pitch and pin pattern confirmed from photos; the maker is a best guess, so check the harness."
+2,F1 F2,"Fuse 5x20 mm T6.3A 250V ceramic, axial leads","Time-lag, 1500 A breaking capacity, pigtail leads formed to 25.4 mm (Littelfuse 215 series with leads). One in each line leg. 6.3 A is an assumption, see README."
+1,RV1,Thermally protected varistor 300 VAC 14 mm (Littelfuse TMOV14RP300E),"Two-lead version, 7.5 mm lead spacing. Its internal thermal element opens if the varistor overheats at end of life."
+1,C20,"47nF X2 305 VAC film, 10 mm pitch",Class X2 interference-suppression capacitor (Kemet R46 or WIMA MKP-X2 size). With R21 across the pump load.
+1,R21,100R 1W,"Metal film 1 W (Vishay PR01), 10 mm pitch. Snubber resistor; each switching pulse is about 3 mJ."
+1,TB2,Phoenix Contact 1935242 (10-pole 5.0 mm),Thermostat strip.
+1,PL2,Molex 26-60-4100 (pin 7 pulled),"KK 396-style header. Pitch and pin pattern confirmed from photos; the maker is a best guess, so check the harness."
+1,F3,"PTC resettable fuse 1.6 A hold, 72 V (Littelfuse RXEF160)","Radial, 5.1 mm lead spacing. In the 24 V feed from the transformer. 1.6 A is an assumption, see README."
+3,TP1 TP3 TP5,"Test point, 1.0 mm hole (optional loop Keystone 5001)","TP1 = C, TP3 = +12 V, TP5 = pump drive (PQ)."
+1,TVS1,TVS 51 V bidirectional 600 W (P6KE51CA),"Axial, 12.5 mm pitch. 43.6 V stand-off, above the 39.6 V peak of 28 VAC."
+23,D9 D11 D12 D13 D14 D31 D32 D33 D34 D41 D42 D43 D44 D21 D22 D23 D24 D51 D52 D53 D54 D1 D3,1N4007,DO-41. Bridge diodes stand on end (5 mm pitch); the bar on the silkscreen marks the cathode lead.
+1,R19,4k7,"0.25 W, stood on end."
+1,LD7,LED green 3 mm 2 mA,Low-current green LED: 24 V present.
+5,R4 R5 R6 R7 R8,68R 1W,"Metal film 1 W, small body (Vishay PR01), 10 mm pitch. Dissipates about 0.07 W."
+6,R13 R14 R16 R15 R18 R17,10k,"0.25 W, stood on end."
+6,LD1 LD2 LD4 LD3 LD6 LD5,LED red 3 mm 2 mA,Low-current red LED across each relay coil.
+8,C3 C5 C6 C4 C7 C1 C11 C12,10uF 50V film,"Metallised polyester box capacitor, 5 mm pitch, about 7.2 x 8.5 x 14 mm (WIMA MKS2 10 uF 50 VDC). Check the body size of the exact part against the 7.2 x 8.5 mm outline."
+1,R3,47R 1W,"Metal film 1 W (Vishay PR01), stood on end, 5 mm pitch. Dissipates about 0.13 W."
+2,Q1 Q2,2N7000,"TO-92, leads formed to 2.5 mm pitch (S-G-D). Q1 switches the pump relay, Q2 senses the O call."
+5,R12 R24 R26 R10 R27,100k,"0.25 W, stood on end."
+2,U1 U2,CD4541BE,"Programmable timer, DIP-14 (Texas Instruments). U1 on delay, U2 off delay."
+1,U3,CD4093BE,"Quad Schmitt NAND, DIP-14. Call inverter and pump latch."
+1,R1,39k 1%,"0.25 W 1 %, stood on end. On delay."
+2,C2 C13,10nF 63V film 5%,"Film capacitor, 5 mm pitch (WIMA MKS2 or FKP2). Sets the timer frequency with R1 / R22."
+1,R2,82k,"0.25 W, stood on end."
+1,R22,130k 1%,"0.25 W 1 %, stood on end. Off delay."
+1,R23,270k,"0.25 W, stood on end."
+3,C8 C14 C10,100nF 50V X7R,"Leaded ceramic, 5 mm pitch."
+3,C15 C9 C16,1uF 50V X7R,"Leaded ceramic, 5 mm pitch."
+1,R25,1k,"0.25 W, stood on end."
+1,D2,1N4148,"DO-35, stood on end."
+1,R11,47k,"0.25 W, stood on end."
+1,R9,2k2 0.6W,"Metal film 0.6 W (Vishay MRS25), 10 mm pitch. At most 0.27 W."
+1,DZ1,12V zener 1.3W (BZX85C12),"DO-41, 10 mm pitch. Timer supply."
+1,JP1,2-pin header 2.54 mm + jumper (parked on one pin),TEST: fit the jumper to shorten both delays to under a second.
+1,R20,15k,"0.25 W, stood on end."
+1,LD8,LED yellow 3 mm 2 mA,Low-current yellow LED: cooling call (O) seen by the timer.

@@ -1,0 +1,47 @@
+Five full-wave coil supplies (DR, FR1, FR2, CR1, CR2): 68 R + bridge + 10 uF film, coil 1440 R, lamp 10 k
+  24 VAC input   coil V mean / min / max     series-resistor W
+  20.4 V 50 Hz     20.7 /  15.8 /  25.4 V        0.051
+  24.0 V 50 Hz     24.6 /  18.7 /  30.2 V        0.072
+  26.4 V 50 Hz     27.2 /  20.7 /  33.3 V        0.088
+  28.0 V 50 Hz     28.9 /  22.0 /  35.4 V        0.100
+  20.4 V 60 Hz     21.1 /  16.8 /  25.3 V        0.055
+  24.0 V 60 Hz     25.1 /  20.0 /  30.0 V        0.078
+  26.4 V 60 Hz     27.7 /  22.0 /  33.1 V        0.095
+  28.0 V 60 Hz     29.5 /  23.4 /  35.2 V        0.107
+  hot coil (85 C, 1787 R) at 20.4 VAC 50 Hz: mean 21.4 V; a hot coil needs 20.8 V to pull in (70 % of 24 V at 23 C, scaled)
+  lowest input that still gives 16.8 V (pull-in limit, cold coil): 16.8 VAC
+  same for a coil at 85 C: 20.0 VAC
+  capacitor voltage with the coil unplugged at 28 VAC: 37.3 V peak (film capacitor rated 50 V)
+
+Pump relay supply (half wave): 1N4007 + 47 R + 3 x 10 uF film, coil 1440 R + lamp + timer supply
+  20.4 V 50 Hz  relay on:  19.9 /  15.3 /  25.1 V, R3 0.091 W   relay off:  23.2 to  26.5 V
+  24.0 V 50 Hz  relay on:  23.3 /  17.6 /  29.6 V, R3 0.134 W   relay off:  26.9 to  31.2 V
+  26.4 V 50 Hz  relay on:  25.5 /  19.2 /  32.6 V, R3 0.167 W   relay off:  29.3 to  34.4 V
+  28.0 V 50 Hz  relay on:  27.0 /  20.3 /  34.6 V, R3 0.191 W   relay off:  30.9 to  36.4 V
+  20.4 V 60 Hz  relay on:  20.3 /  16.3 /  24.7 V, R3 0.097 W   relay off:  23.6 to  26.3 V
+  24.0 V 60 Hz  relay on:  23.8 /  18.9 /  29.1 V, R3 0.142 W   relay off:  27.3 to  31.0 V
+  26.4 V 60 Hz  relay on:  26.1 /  20.6 /  32.1 V, R3 0.177 W   relay off:  29.8 to  34.1 V
+  28.0 V 60 Hz  relay on:  27.6 /  21.7 /  34.1 V, R3 0.203 W   relay off:  31.5 to  36.2 V
+
+Timer supply: R9 2k2 from the pump-relay rail, 12 V zener
+  lowest rail (20.4 VAC, relay on, trough): 15.3 V -> 1.49 mA available, R9 5 mW, zener at most 18 mW
+  highest rail (28 VAC, relay off): 36.4 V -> 11.11 mA available, R9 272 mW, zener at most 133 mW
+  load on 12 V: two CD4541 oscillators + CD4093 (well under 0.3 mA), call lamp 0.7 mA, pull-ups 0.24 mA when O is on
+
+Indicator and resistor loads
+  coil lamp: (24 - 1.8) / 10k = 2.2 mA ; 24 V lamp: half wave through 4k7, about 1.9 mA mean
+  line snubber: 47 nF at 230 V 50 Hz passes 3.4 mA, 1.15 mW in R21
+
+CD4541B timing (f = 1 / (2.3 Rtc Ctc), output changes after 2^(N-1) cycles, N = 16 with A = B = 1):
+  on delay  Rtc 39k,  10 nF: oscillator 1115 Hz, 29.4 s
+  off delay Rtc 130k, 10 nF: oscillator 334 Hz, 98.0 s
+  TEST jumper fitted (B = 0, N = 8): 115 ms and 383 ms
+  with 1 % resistors, 5 % capacitors and the data-sheet oscillator spread, expect roughly +/-15 %: 25-34 s and 83-113 s
+Pump relay behaviour (logic model):
+  ok  power-up, no call                              pump: ON at 0.0 s, off at 98.0 s
+  ok  power-up with O already on                     pump: ON at 0.0 s
+  ok  call from 200 s to 400 s                       pump: ON at 0.0 s, off at 98.0 s, ON at 229.5 s, off at 498.2 s
+  ok  20 s call (shorter than the on delay)          pump: ON at 0.0 s, off at 98.0 s
+  ok  call resumes 50 s after it ended               pump: ON at 0.0 s, off at 98.0 s, ON at 229.5 s, off at 548.2 s
+  ok  TEST jumper: call from 5 s to 10 s             pump: ON at 0.0 s, off at 0.4 s, ON at 5.2 s, off at 10.6 s
+  logic model: PASS

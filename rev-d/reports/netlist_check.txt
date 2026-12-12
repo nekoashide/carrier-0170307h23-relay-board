@@ -1,0 +1,19 @@
+ok  idle (R only)                      fan=-     Y1=0 pump=0 heater=0 24V=1 relays=['CR1']
+ok  fan LOW  (G1)                      fan=LOW   Y1=0 pump=0 heater=0 24V=1 relays=['CR1', 'FR1']
+ok  fan MED  (G1+G2)                   fan=MED   Y1=0 pump=0 heater=0 24V=1 relays=['CR1', 'FR1', 'FR2']
+ok  fan HIGH (G2)                      fan=HIGH  Y1=0 pump=0 heater=0 24V=1 relays=['CR1', 'FR2']
+ok  cooling (Y+O+G1)                   fan=LOW   Y1=1 pump=1 heater=0 24V=1 relays=['CR1', 'FR1', 'PDR']
+ok  cooling, freeze stat open          fan=LOW   Y1=0 pump=1 heater=0 24V=1 relays=['CR1', 'FR1', 'PDR']
+ok  cooling, condensate switch open    fan=-     Y1=0 pump=1 heater=0 24V=1 relays=['PDR']
+ok  heating (Y+H1+G2)                  fan=HIGH  Y1=1 pump=0 heater=0 24V=1 relays=['CR1', 'CR2', 'FR2']
+ok  heating, freeze stat open          fan=LOW   Y1=1 pump=0 heater=0 24V=1 relays=['CR1', 'CR2', 'FR1']
+ok  heating, condensate switch open    fan=LOW   Y1=1 pump=0 heater=0 24V=1 relays=['CR1', 'CR2', 'FR1']
+ok  aux heat (H2)                      fan=HIGH  Y1=0 pump=0 heater=1 24V=1 relays=['CR1', 'FR2']
+ok  defrost (W2 with H2+G2)            fan=-     Y1=1 pump=0 heater=0 24V=1 relays=['CR1', 'CR2', 'DR', 'FR2']
+ok  F1 open (L2 leg), cooling call     fan=-     Y1=0 pump=0 heater=0 24V=0 relays=[]
+ok  F2 open (L1 leg), cooling call     fan=-     Y1=0 pump=0 heater=0 24V=0 relays=[]
+ok  F3 tripped (24 V overload)         fan=-     Y1=0 pump=0 heater=0 24V=0 relays=[]
+behaviour (15 cases): PASS
+all 64 relay combinations: at most 1 fan lead live: PASS
+connector pin map vs traced original (17 pins, 3 spares, TB2 order, 3 fuses in path): PASS
+rev D wiring against hand-written tables (161 entries, every part covered): PASS

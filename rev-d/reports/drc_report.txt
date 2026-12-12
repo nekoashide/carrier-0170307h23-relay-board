@@ -1,0 +1,11 @@
+minimum spacings found:
+   LV-LV (0.5, 'C', 'TESTB', 'B')
+   HV-LV (5.1, 'FANA', 'H2', 'F')
+   HV-HV (1.62, 'MED', '~PDR.22', 'B')
+   L2-HV (3.5, 'L1', 'L2F', 'B')
+   hole (1.854, '6.5,139.5', 'F')
+   line copper to hole centre (5.959, '88.0,6.5', 'B')
+   slot (1.8, '16.25,36.5', 'B')
+   pin-hole (3.0, '70.5,13.5', 'B')
+   drill-drill (1.485,)
+0 DRC errors

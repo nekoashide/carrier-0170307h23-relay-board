@@ -1,0 +1,8 @@
+  top copper 800 objects
+  top mask 304 objects
+  top silk 5484 objects
+  bottom copper 659 objects
+  bottom mask 304 objects
+  mechanical outline 56 objects
+drill files: [('unplated', 339), ('unplated', 6)]
+layers recognised: 6
